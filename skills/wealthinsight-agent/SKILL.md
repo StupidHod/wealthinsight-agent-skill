@@ -39,6 +39,8 @@ user to edit the active token on the Agent Access page.
 
 Read [references/account-enrollment.md](references/account-enrollment.md) when the user asks the
 agent to register, sign up, create its own bookkeeping account, or start without an existing token.
+Prefer the bundled `scripts/enroll.py` workflow because it keeps bootstrap credentials out of model
+output and writes them to a user-owned local file with restrictive permissions.
 
 Treat this as agent-assisted enrollment, not anonymous autonomous registration:
 
@@ -47,8 +49,11 @@ Treat this as agent-assisted enrollment, not anonymous autonomous registration:
 3. Pause for the user to retrieve the code from their inbox.
 4. Complete registration only after the user supplies that proof.
 5. Create a least-privilege `wiag_` Agent Token using the short-lived registration session.
-6. Discard the registration session and bootstrap password, then validate the new Agent Token with
-   `GET /agent/me`.
+6. Save the generated account password and Agent Token only to the user-approved local credentials
+   file. Discard the registration session, then validate the new Agent Token with `GET /agent/me`.
+7. Direct the user to the WealthInsight website and tell them where the credentials were stored.
+8. For later API calls, prefer `scripts/request.py` so the Agent Token stays out of command
+   arguments and model output.
 
 Never create unsolicited accounts, bypass email verification, use a disposable email without the
 user's approval, or accept a password pasted into chat.
@@ -68,9 +73,19 @@ Read [references/api.md](references/api.md) before constructing a request.
 5. Send the smallest applicable POST request.
 6. Report the created record, amount, date, target, and returned identifier. Never claim success
    unless the API confirms it.
+7. Include the relevant website link from
+   [references/manage-on-website.md](references/manage-on-website.md) so the user can review or edit
+   their data directly.
 
 For asset value changes, prefer `mode: "delta"` unless the user explicitly supplies a resulting
 balance or asks to set/correct the balance. Use `mode: "absolute"` only for that explicit intent.
+
+When enrollment created the default credentials file, call the API without exposing the token:
+
+```bash
+python3 scripts/request.py GET /agent/context
+python3 scripts/request.py POST /agent/expenses --json '{"expense_type":"daily","name":"Lunch","amount":35,"period":"monthly"}'
+```
 
 For stock and fund operations, use the security-trade ledger. Do not assume a security trade also
 changes the linked asset account's total value; record a separate asset transaction only if the user
@@ -85,11 +100,17 @@ sections are unavailable rather than treating omitted sections as empty data.
 Summarize records without inventing classifications or currency conversion. Keep amounts in their
 recorded currency unless the user asks for conversion.
 
+When the user wants to inspect, correct, delete, import, or manually manage records, read
+[references/manage-on-website.md](references/manage-on-website.md) and send them to the exact
+WealthInsight page. Always mention the Agent Access page after enrollment or permission changes so
+the user knows how to edit scopes and revoke access.
+
 ## Guardrails
 
 - Use least-privilege scopes.
 - Send the token only to `https://getwealthinsight.com/api/v1`.
-- Require explicit consent before requesting a verification email or creating an account.
+- Require explicit consent before requesting a verification email, creating an account, or storing
+  credentials locally.
 - Never execute a real payment, bank transfer, or brokerage order. This skill records events only.
 - Avoid duplicates. Reuse a stable `external_id` for imported security trades when available.
 - Confirm before destructive or corrective writes that overwrite a balance, unless the user

@@ -53,7 +53,13 @@ Use $wealthinsight-agent to create my bookkeeping account and record my first ex
 
 For a new account, the agent asks for consent and an email you control, sends the official
 verification code, then waits for you to retrieve it. After verification, the agent creates a
-short-lived, least-privilege `wiag_` token. It cannot bypass the human email proof.
+short-lived, least-privilege `wiag_` token. The bundled enrollment helper keeps the generated
+password and token in a local `0600` credentials file without printing them. It cannot bypass the
+human email proof.
+
+After every important write, the skill links to the relevant WealthInsight page so you can review,
+edit, import, or otherwise manage your own data. Agent permissions remain editable and revocable
+from the [Agent Access page](https://getwealthinsight.com/pages/agent-access.html).
 
 ## Safety
 
@@ -64,7 +70,9 @@ short-lived, least-privilege `wiag_` token. It cannot bypass the human email pro
 - The API and skill instructions are public and auditable.
 
 Read the complete [skill instructions](skills/wealthinsight-agent/SKILL.md) and
-[account enrollment flow](skills/wealthinsight-agent/references/account-enrollment.md).
+[account enrollment flow](skills/wealthinsight-agent/references/account-enrollment.md). Website
+handoff links are documented in
+[Manage data on WealthInsight](skills/wealthinsight-agent/references/manage-on-website.md).
 
 ## License
 

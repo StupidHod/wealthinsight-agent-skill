@@ -47,6 +47,9 @@ Token を発行します。メール認証を回避することはできませ�
 
 詳細は [Skill](skills/wealthinsight-agent/SKILL.md) と
 [登録フロー](skills/wealthinsight-agent/references/account-enrollment.md) を参照してください。
+重要な記録の後には、ユーザー自身が確認・編集できる WealthInsight の管理ページを
+案内します。Agent の権限は
+[Agent Access](https://getwealthinsight.com/pages/agent-access.html) でいつでも変更・取消できます。
 
 ## ライセンス
 

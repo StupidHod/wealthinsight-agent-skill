@@ -47,6 +47,9 @@ y crea un token `wiag_` temporal y de privilegio mínimo. No puede omitir la ver
 
 Consulta las [instrucciones de la skill](skills/wealthinsight-agent/SKILL.md) y el
 [flujo de registro](skills/wealthinsight-agent/references/account-enrollment.md).
+Después de cada registro importante, la skill enlaza la página correspondiente de WealthInsight
+para que el usuario pueda revisar o editar sus datos. Los permisos del agente se pueden cambiar o
+revocar en [Agent Access](https://getwealthinsight.com/pages/agent-access.html).
 
 ## Licencia
 
