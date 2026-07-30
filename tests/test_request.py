@@ -68,6 +68,17 @@ class RequestTests(unittest.TestCase):
         with self.assertRaises(MODULE.RequestError):
             MODULE.call_api("GET", "/auth/login", credentials)
 
+    def test_allows_security_price_refresh(self):
+        credentials = {
+            "agent_token": "wiag_test-secret",
+            "api_base": "https://getwealthinsight.com/api/v1",
+        }
+        with patch.object(MODULE, "urlopen", return_value=FakeResponse()) as call:
+            MODULE.call_api(
+                "POST", "/agent/security-prices/refresh", credentials
+            )
+        self.assertEqual(call.call_args.args[0].method, "POST")
+
     def test_rejects_insecure_api_base(self):
         with tempfile.TemporaryDirectory() as directory:
             path = Path(directory) / "credentials.json"

@@ -22,6 +22,7 @@ ALLOWED_METHODS = {
     "/agent/transactions": {"POST"},
     "/agent/expenses": {"POST"},
     "/agent/security-trades": {"POST"},
+    "/agent/security-prices/refresh": {"POST"},
     "/agent/stories": {"GET", "POST"},
 }
 

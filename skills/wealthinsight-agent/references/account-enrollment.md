@@ -64,7 +64,10 @@ Content-Type: application/json
 {"email":"USER_CONTROLLED_EMAIL"}
 ```
 
-A successful response is JSON with a `message`. The code expires after ten minutes.
+A successful response is generic JSON with a `message` and intentionally does not reveal whether
+the email is already registered. A code is sent only to an eligible address outside the resend
+cooldown and expires after ten minutes. If no code arrives, do not retry aggressively; ask the user
+to check spam, then direct an existing user to the login and Agent Access pages.
 
 ## Step 3: verify and create the account
 

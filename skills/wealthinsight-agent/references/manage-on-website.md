@@ -8,7 +8,7 @@ Agent access replaces the user's own control of their data.
 | Log in to the account | `https://getwealthinsight.com/pages/login.html` |
 | Review net worth, assets, and recent records | `https://getwealthinsight.com/` |
 | Add or configure an asset | `https://getwealthinsight.com/pages/create-asset.html` |
-| Correct an asset value or transaction | `https://getwealthinsight.com/pages/adjust-value.html` |
+| Add an adjustment to correct an asset value or transaction history | `https://getwealthinsight.com/pages/adjust-value.html` |
 | Manage expenses and liabilities | `https://getwealthinsight.com/pages/expense-input.html` |
 | Review stock and fund holdings or trades | `https://getwealthinsight.com/pages/securities.html` |
 | Review cash-flow runway | `https://getwealthinsight.com/pages/runway.html` |

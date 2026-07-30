@@ -111,6 +111,13 @@ value to `amount`.
 `side` is `buy` or `sell`. A sell that would make the dated holding negative is rejected.
 `external_id` is optional and deduplicates a broker order.
 
+## Refresh stock and fund prices
+
+`POST /agent/security-prices/refresh` · scope `read:securities`
+
+Refresh current positions using the shared recent-quote cache. The response includes refreshed
+holdings, cache status, and per-symbol failures.
+
 ## Authentication errors
 
 - `401`: invalid, expired, or revoked token.
