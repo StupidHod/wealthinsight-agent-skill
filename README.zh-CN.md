@@ -48,6 +48,11 @@ Claude Code 用户可将 `skills/wealthinsight-agent` 复制到：
 申请账户时，Agent 会先征得同意，向用户控制的邮箱发送官方验证码并等待用户取回；
 验证成功后创建短期、最小权限的 `wiag_` Token。Agent 不能绕过邮箱验证。
 
+仓库内置注册工具会在本地生成账户密码，将密码和 Token 写入权限为 `0600` 的凭证文件，
+全程不在输出中显示秘密。每次关键写入后，Skill 都会给出对应的 WealthInsight 页面，
+方便用户亲自查看、修改、导入或管理数据。用户可随时前往
+[Agent Access](https://getwealthinsight.com/pages/agent-access.html) 修改权限或撤销 Token。
+
 ## 安全设计
 
 - 发送验证码和注册前必须获得用户明确同意
@@ -57,7 +62,8 @@ Claude Code 用户可将 `skills/wealthinsight-agent` 复制到：
 - API 和 Skill 指令完全公开、可审计
 
 查看完整的 [Skill 指令](skills/wealthinsight-agent/SKILL.md) 和
-[Agent 注册流程](skills/wealthinsight-agent/references/account-enrollment.md)。
+[Agent 注册流程](skills/wealthinsight-agent/references/account-enrollment.md)。网站管理入口见
+[在 WealthInsight 管理数据](skills/wealthinsight-agent/references/manage-on-website.md)。
 
 ## 许可证
 
