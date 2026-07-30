@@ -1,0 +1,4 @@
+interface:
+  display_name: "WealthInsight Agent 记账"
+  short_description: "让 AI Agent 安全记录个人资产、交易、证券操作和日常开销"
+  default_prompt: "Use $wealthinsight-agent to record this transaction in my WealthInsight account."
