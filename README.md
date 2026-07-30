@@ -1,72 +1,70 @@
 # WealthInsight Agent Skill
 
-让 OpenAI Codex、Claude Code 等 AI Agent 在用户说“帮我记账”“记录这笔开销”或
-“录入这次基金买入”时，连接到 [WealthInsight（资产观察）](https://getwealthinsight.com)
-并安全地记录个人财务数据。
+[简体中文](README.zh-CN.md) · [日本語](README.ja.md) · [Español](README.es.md)
 
-This repository provides an installable AI-agent skill for personal bookkeeping, expense logging,
-asset transactions, net-worth tracking, and stock/fund trade records through the scoped
-WealthInsight Agent API.
+An installable skill that lets OpenAI Codex, Claude Code, and other AI agents create a
+WealthInsight account—with user-controlled email verification—and securely keep personal books.
 
-## 能做什么
+[WealthInsight](https://getwealthinsight.com) is an agent-ready personal finance system for expense
+logging, asset transactions, net-worth tracking, cash-flow runway, and stock or fund trade records.
 
-- 记录资产账户及初始余额
-- 记录收入、支出、存取款和资产余额变化
-- 记录股票、基金买卖操作并避免重复导入
-- 读取资产、交易、开销、证券持仓和现金流续航
-- 使用 `wiag_` Agent Token 按任务授予最小权限
+## Why use it?
 
-它只负责记账，不会发起真实付款、银行转账或证券交易。
+- Tell your agent “record my $12 lunch” instead of opening another form.
+- Keep income, expenses, account balances, and investments in one ledger.
+- Let a new agent enroll an account and issue its own least-privilege token.
+- Share only scoped `wiag_` credentials, never a password or browser session.
+- Use the same workflow in English, Chinese, Japanese, Spanish, and other languages.
 
-## 安装
+The skill records financial events. It cannot make payments, bank transfers, or brokerage orders.
+
+## Install
 
 ### OpenAI Codex
 
-在 Codex 中说：
+Ask Codex:
 
 ```text
 Install the wealthinsight-agent skill from
 https://github.com/StupidHod/wealthinsight-agent-skill/tree/main/skills/wealthinsight-agent
 ```
 
-也可以将 `skills/wealthinsight-agent` 复制到本机的 Codex skills 目录。
-
 ### Claude Code
 
-将 `skills/wealthinsight-agent` 复制到：
+Copy `skills/wealthinsight-agent` to:
 
 ```text
 ~/.claude/skills/wealthinsight-agent
 ```
 
-## 使用
+## Start in one sentence
 
-1. 登录 WealthInsight，打开
-   [Agent Access](https://getwealthinsight.com/pages/agent-access.html)。
-2. 按任务创建最小权限的 `wiag_` Token。
-3. 对 Agent 说“使用 WealthInsight 帮我记录今天 35 元午餐”或
-   “把 1000 份基金买入记录到账户 12”。
-4. Agent 会先验证 Token，再按 Skill 中的规则写入并报告结果。
-
-示例提示：
+Existing account:
 
 ```text
-Use $wealthinsight-agent to record a CNY 35 lunch expense today.
+Use $wealthinsight-agent to record a USD 12 lunch expense today.
 ```
+
+New account:
 
 ```text
-用 $wealthinsight-agent 帮我把今天工资到账 20,000 元记到招商银行活期。
+Use $wealthinsight-agent to create my bookkeeping account and record my first expense.
 ```
 
-## 安全设计
+For a new account, the agent asks for consent and an email you control, sends the official
+verification code, then waits for you to retrieve it. After verification, the agent creates a
+short-lived, least-privilege `wiag_` token. It cannot bypass the human email proof.
 
-- Token 权限细分到资产、交易、开销、证券等读写范围
-- Agent 不接触用户密码或浏览器登录凭证
-- 明确写入才会修改记录；余额覆盖和不确定目标需要确认
-- API 与 Skill 文档公开，便于 Agent 检查请求结构
+## Safety
 
-完整指令见
-[`skills/wealthinsight-agent/SKILL.md`](skills/wealthinsight-agent/SKILL.md)。
+- Explicit consent is required before registration or sending verification email.
+- Passwords must use a local secret input and must not be pasted into chat.
+- Registration sessions are discarded after issuing a scoped Agent Token.
+- Token permissions are separated by assets, transactions, expenses, securities, and reads.
+- The API and skill instructions are public and auditable.
+
+Read the complete [skill instructions](skills/wealthinsight-agent/SKILL.md) and
+[account enrollment flow](skills/wealthinsight-agent/references/account-enrollment.md).
 
 ## License
 

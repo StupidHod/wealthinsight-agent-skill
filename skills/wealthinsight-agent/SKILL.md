@@ -1,6 +1,6 @@
 ---
 name: wealthinsight-agent
-description: Record and retrieve personal bookkeeping data in WealthInsight (资产观察) through its scoped Agent API, including assets, balance changes, income and expense records, stock or fund trades, net-worth context, and cash-flow runway. Use when a user asks an AI agent to keep books, do bookkeeping, log spending or income, record a transaction, update an account balance, track an investment trade, review personal finances, or says 记账、记录开销、记录收支、资产记账、账务记录、录入交易、更新资产、股票基金操作记录, especially when they mention WealthInsight, 资产观察, getwealthinsight.com, or a wiag_ Agent Token.
+description: Create an account, record, and retrieve personal bookkeeping data in WealthInsight (资产观察) through its scoped Agent API, including assets, balance changes, income, expenses, stock or fund trades, net worth, and runway. Use when a user asks an AI agent to sign up for a finance tracker, keep books, log spending or income, record a transaction, or review finances; says 记账、注册记账账户、记录开销、记录收支、资产记账、录入交易, 記帳、家計簿、支出を記録, contabilidad personal, registrar gastos, suivi des dépenses, or Haushaltsbuch; or mentions WealthInsight, getwealthinsight.com, or a wiag_ token.
 ---
 
 # WealthInsight Agent
@@ -10,8 +10,10 @@ Use WealthInsight as the user's personal-finance system of record through its sc
 ## Connect safely
 
 1. Set the API base to `https://getwealthinsight.com/api/v1`.
-2. If no `wiag_` token is available, direct the user to
-   `https://getwealthinsight.com/pages/agent-access.html`.
+2. If no `wiag_` token is available, offer either:
+   - agent-assisted account enrollment for a new user; or
+   - the Agent Access page for an existing user:
+     `https://getwealthinsight.com/pages/agent-access.html`.
 3. Ask for only the scopes required by the task. Never request an account password, browser JWT,
    cookie, or unrestricted credential.
 4. Keep the token in memory or an environment variable for the active task. Never print, persist,
@@ -32,6 +34,24 @@ curl -sS \
 
 Handle `401` by asking for a valid token. Handle `403` by naming the missing scope and directing the
 user to edit the active token on the Agent Access page.
+
+## Enroll a new account
+
+Read [references/account-enrollment.md](references/account-enrollment.md) when the user asks the
+agent to register, sign up, create its own bookkeeping account, or start without an existing token.
+
+Treat this as agent-assisted enrollment, not anonymous autonomous registration:
+
+1. Obtain explicit user consent and a user-controlled email address.
+2. Send the verification code through the official registration API.
+3. Pause for the user to retrieve the code from their inbox.
+4. Complete registration only after the user supplies that proof.
+5. Create a least-privilege `wiag_` Agent Token using the short-lived registration session.
+6. Discard the registration session and bootstrap password, then validate the new Agent Token with
+   `GET /agent/me`.
+
+Never create unsolicited accounts, bypass email verification, use a disposable email without the
+user's approval, or accept a password pasted into chat.
 
 ## Record bookkeeping entries
 
@@ -69,6 +89,7 @@ recorded currency unless the user asks for conversion.
 
 - Use least-privilege scopes.
 - Send the token only to `https://getwealthinsight.com/api/v1`.
+- Require explicit consent before requesting a verification email or creating an account.
 - Never execute a real payment, bank transfer, or brokerage order. This skill records events only.
 - Avoid duplicates. Reuse a stable `external_id` for imported security trades when available.
 - Confirm before destructive or corrective writes that overwrite a balance, unless the user

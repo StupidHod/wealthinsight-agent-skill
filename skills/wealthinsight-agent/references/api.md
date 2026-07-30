@@ -2,6 +2,9 @@
 
 Base URL: `https://getwealthinsight.com/api/v1`
 
+For new-account creation and automatic Agent Token bootstrap, read
+[account-enrollment.md](account-enrollment.md).
+
 ## Read model
 
 All authenticated reads except stories use:
