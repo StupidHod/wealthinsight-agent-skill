@@ -16,8 +16,9 @@ Use WealthInsight as the user's personal-finance system of record through its sc
      `https://getwealthinsight.com/pages/agent-access.html`.
 3. Ask for only the scopes required by the task. Never request an account password, browser JWT,
    cookie, or unrestricted credential.
-4. Keep the token in memory or an environment variable for the active task. Never print, persist,
-   or commit it.
+4. Keep the token in memory for the active task. Persist it only with explicit user consent in an
+   OS secret manager or a user-owned credentials file with restrictive permissions. Never print or
+   commit it.
 5. Make `GET /agent/me` the first authenticated request. Require a JSON response containing
    `user`, `token`, and `scopes`.
 6. Stop if the response is HTML, even with status 200; this means the API is not reachable at the
@@ -85,6 +86,7 @@ When enrollment created the default credentials file, call the API without expos
 ```bash
 python3 scripts/request.py GET /agent/context
 python3 scripts/request.py POST /agent/expenses --json '{"expense_type":"daily","name":"Lunch","amount":35,"period":"monthly"}'
+python3 scripts/request.py POST /agent/security-prices/refresh
 ```
 
 For stock and fund operations, use the security-trade ledger. Do not assume a security trade also

@@ -33,6 +33,7 @@ class SkillLayoutTests(unittest.TestCase):
         self.assertIn("scripts/enroll.py", text)
         self.assertIn("scripts/request.py", text)
         self.assertIn("references/manage-on-website.md", text)
+        self.assertIn("/agent/security-prices/refresh", text)
         self.assertIn(
             "https://getwealthinsight.com/pages/agent-access.html",
             (SKILL / "references/manage-on-website.md").read_text(encoding="utf-8"),
